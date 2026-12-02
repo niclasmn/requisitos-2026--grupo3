@@ -1,6 +1,6 @@
 # Visão da Demanda (VD)
 
-## Portal Unificado de Oportunidades e Mobilidade Internacional (PUMI)
+## Projeto: Portal da DRI Unificado de Oportunidades e Mobilidade Internacional
 
 **Instituição:** Universidade de Fortaleza (Unifor)  
 **Disciplina / Contexto:** T193-16 — Requisitos e Modelagem de Sistemas  
