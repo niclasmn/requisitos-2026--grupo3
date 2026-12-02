@@ -23,7 +23,7 @@
 
 ## 1. Objetivo
 
-Definir a visão, a proposta de valor, o escopo e os requisitos do **Portal Unificado de Oportunidades e Mobilidade Internacional (PUMI)**, concebido como um **módulo de expansão integrado ao ambiente digital oficial da Unifor e da Diretoria de Relações Internacionais (DRI)** — e não como um site externo separado.
+Definir a visão, a proposta de valor, o escopo e os requisitos do **Portal da DRI Unificado de Oportunidades e Mobilidade Internacional**, concebido como um **módulo de expansão integrado ao ambiente digital oficial da Unifor e da Diretoria de Relações Internacionais (DRI)** — e não como um site externo separado.
 
 O papel do sistema é **centralizar orientações práticas, facilitar a descoberta de destinos e oportunidades acadêmicas (discentes e docentes), impulsionar a visibilidade científica internacional (*web impact*) e organizar o contato inicial com a DRI**, respeitando rigorosamente as diretrizes visuais e editoriais do **Departamento de Marketing**, a **Lei Geral de Proteção de Dados (LGPD)** e as normas legais de imigração e ensino superior.
 
