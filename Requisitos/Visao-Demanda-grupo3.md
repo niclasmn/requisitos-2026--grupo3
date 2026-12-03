@@ -5,6 +5,7 @@
 **Instituição:** Universidade de Fortaleza (Unifor)  
 **Disciplina / Contexto:** T193-16 — Requisitos e Modelagem de Sistemas  
 **Metodologia de Desenvolvimento:** Scrum  
+**Referência de implementação analisada:** versão navegável atual do `index.html` (arquivo de trabalho `index-preliminar-atualizado-v5.html`).
 
 ---
 
@@ -12,21 +13,20 @@
 
 | Data | Versão | Descrição | Autor |
 |---|---:|---|---|
-| 29/10/2026 | 1.0 | Criação inicial da visão da demanda do Portal da DRI Unificado de Oportunidades e Mobilidade Internacional. | Equipe 3 — Nicholas |
+| 29/10/2026 | 1.0 | Criação inicial da visão da demanda do PUMI. | Equipe 3 — Nicholas |
 | 01/11/2026 | 1.1 | Revisão da visão, consolidação das frentes de Gestão de Oportunidades e Portal de Internacionalização e delimitação para MVP Scrum. | Equipe 3 |
 | 10/11/2026 | 1.2 | Ajuste de perfis de acesso, funcionalidades, diagramas e histórias de usuário. | Equipe 3 |
-| 23/11/2026 | 2.0 | **Revisão pós-entrevista com Stakeholder (DRI):** adequação à governança do Marketing, conformidade estrita com LGPD e regras de imigração/frequência (75%), integração ao ecossistema Unifor, inclusão de mobilidade docente/*web impact*, quiz interativo de destinos e guia de contexto local em Fortaleza. | Equipe 3 |
-| 02/12/2026 | 3.0 | **Alinhamento à Implementação (`index.html`):** atualização integral de módulos, funcionalidades, regras de negócio, responsabilidades de perfis (Gestor DRI e Marketing) e arquitetura conforme a implementação funcional da aplicação web. | Equipe 3 |
+| 23/11/2026 | 2.0 | **Revisão pós-entrevista com Stakeholder (DRI):** adequação à governança do Marketing, conformidade estrita com LGPD e regras de imigração/frequência (75%), integração ao ecossistema Unifor (sem site externo), inclusão de mobilidade docente/*web impact*, quiz interativo de destinos e guia de contexto local em Fortaleza. | Equipe 3 |
+| 03/12/2026 | 3.0 | **Compatibilização com o protótipo navegável:** descrição dos fluxos, telas, perfis e funcionalidades efetivamente implementados no `index.html`, com separação explícita entre recursos demonstrativos, requisitos parcialmente atendidos e integrações ainda previstas. | Equipe 3 |
 
-> **Nota de Elaboração:** Esta versão consolida os requisitos institucionais da Diretoria de Relações Internacionais (DRI) da Unifor alinhados à implementação efetiva da aplicação (`index.html`). Regras legais (imigração/visto e LGPD), normas acadêmicas (frequência mínima de 75% e critérios mínimos de elegibilidade) e fluxos institucionais (validação em 7 critérios pelo Marketing) refletem tanto as diretrizes obrigatórias quanto o comportamento implementado no protótipo funcional em sessão volátil local.
+> **Nota de elaboração:** Esta versão preserva o Objetivo, a Proposta de Valor e as Partes Interessadas da visão original, atualizando a descrição funcional para refletir o navegável existente. As informações de oportunidades, convênios, notícias, métricas, prazos, depoimentos e publicações utilizadas no protótipo são demonstrativas e precisam ser validadas pela DRI antes de qualquer publicação institucional. O protótipo não representa, por si só, uma implantação no portal oficial da Unifor.
 
 ---
-
 ## 1. Objetivo
 
 Definir a visão, a proposta de valor, o escopo e os requisitos do **Portal da DRI Unificado de Oportunidades e Mobilidade Internacional**, concebido como um **módulo de expansão integrado ao ambiente digital oficial da Unifor e da Diretoria de Relações Internacionais (DRI)** — e não como um site externo separado.
 
-O papel do sistema é **centralizar orientações práticas, facilitar a descoberta de destinos e oportunidades acadêmicas (discentes e docentes), disponibilizar simulação orientativa de elegibilidade e inscrição em chamadas semestrais, impulsionar a visibilidade científica internacional (*web impact*) e organizar o acompanhamento inicial de interesses com a DRI**, respeitando rigorosamente as diretrizes visuais e editoriais do **Departamento de Marketing**, a **Lei Geral de Proteção de Dados (LGPD)**, os padrões de **acessibilidade digital** e as normas legais de imigração e ensino superior.
+O papel do sistema é **centralizar orientações práticas, facilitar a descoberta de destinos e oportunidades acadêmicas (discentes e docentes), impulsionar a visibilidade científica internacional (*web impact*) e organizar o contato inicial com a DRI**, respeitando rigorosamente as diretrizes visuais e editoriais do **Departamento de Marketing**, a **Lei Geral de Proteção de Dados (LGPD)** e as normas legais de imigração e ensino superior.
 
 ---
 
@@ -34,258 +34,320 @@ O papel do sistema é **centralizar orientações práticas, facilitar a descobe
 
 ### 2.1. Visão
 
-Ser a extensão digital oficial, confiável, acessível e integrada da internacionalização da Unifor: um ambiente orientativo onde estudantes da instituição, docentes e candidatos estrangeiros encontrem caminhos claros para **estudar e pesquisar no exterior**, **vivenciar a Unifor em Fortaleza** e **fortalecer o impacto internacional (*web impact*) da Universidade**.
+Ser a extensão digital oficial, confiável e integrada da internacionalização da Unifor: um ambiente orientativo onde estudantes da instituição, docentes e candidatos estrangeiros encontrem caminhos claros para **estudar e pesquisar no exterior**, **vivenciar a Unifor em Fortaleza** e **fortalecer o impacto internacional (*web impact*) da Universidade**.
 
 ### 2.2. Proposta de Valor para a DRI e para a Instituição
 
-O Portal da DRI Unificado de Oportunidades e Mobilidade Internacional estrutura-se em três frentes estratégicas alinhadas à atuação real da DRI e materializadas na aplicação:
+O PUMI estrutura-se em três frentes estratégicas alinhadas à atuação real da DRI:
 
-1. **Descoberta Inteligente, Elegibilidade e Apoio à Decisão (Mobilidade de Saída):** organiza editais (próprios e de parceiros como Santander), chamada destacada de **Intercâmbio Semestral** com filtro obrigatório por curso, **Mapa de Convênios interativo** com catálogo por continente, **Simulador de Elegibilidade** baseado em critérios acadêmicos objetivos e **Quiz/Comparador Interativo de Destinos** (idioma, orçamento, cultura e objetivo).
-2. **Acolhimento e Contexto Local (Mobilidade de Entrada):** oferece ao estudante estrangeiro um guia bilíngue — incluindo o *Arrival Guide* em inglês — com catálogo filtrável de disciplinas em inglês/português, alertas destacados sobre visto e frequência, bairros próximos à Unifor, moradia, checklist de orçamento mensal e espaço de anotações de sessão.
-3. **Visibilidade Acadêmica e Mobilidade Docente (*Web Impact*):** cria uma vitrine institucional para cooperação e intercâmbio de professores, destacando publicações científicas de referência da comunidade acadêmica da Unifor e orientações de integridade científica na escolha de periódicos internacionais.
+1. **Descoberta Inteligente e Apoio à Decisão (Mobilidade de Saída):** organiza editais (próprios e de parceiros como Santander), prazos com antecedência necessária para trâmites consulares e um **Quiz/Assistente Interativo de Afinidade**, permitindo comparar países, cidades, custo de manutenção, cultura e prós/contras.
+2. **Acolhimento e Contexto Local (Mobilidade de Entrada):** oferece ao estudante estrangeiro um manual prático sobre disciplinas ofertadas em inglês/outros idiomas, bairros, moradia, custo de vida e localização estratégica da Unifor em Fortaleza (proximidade com praias, shoppings, bancos e comércio).
+3. **Visibilidade Acadêmica e Mobilidade Docente (*Web Impact*):** cria uma vitrine institucional para cooperação e intercâmbio de professores, apoiando a divulgação e o monitoramento de oportunidades de publicação científica internacional em periódicos qualificados e sem custos proibitivos.
 
 **Valor entregue à DRI e à Unifor:**
-* **Redução do atendimento repetitivo ("boca a boca" e e-mails básicos):** centralização de guias de saída e entrada lado a lado, diretório de contatos por setor (Outbound, Incoming, EducationUSA e Graduação em RI), fichas de instituições conveniadas e verificação preliminar de elegibilidade.
-* **Mitigação de riscos legais e acadêmicos:** alertas explícitos sobre a obrigatoriedade do **visto de estudante** (evitando matrícula apenas com passaporte/turismo), sobre a regra inegociável de **75% de frequência mínima** e sobre os critérios acadêmicos mínimos para mobilidade de saída.
-* **Conformidade com a governança institucional:** fluxo editorial estruturado em que o **Gestor DRI** elabora esboços de notícias e acompanha interesses/indicadores, enquanto o **Departamento de Marketing** valida esboços via checklist de 7 critérios, publica notícias e gerencia o cadastro de convênios, guias e URLs de localização no mapa.
-* **Projeção internacional com privacidade e acessibilidade:** divulgação de 6 metas/indicadores quantitativos agregados sem expor dados pessoais (LGPD) e recursos globais de acessibilidade (alto contraste, ajuste de fonte e navegação por teclado).
+* **Redução do atendimento repetitivo ("boca a boca" e e-mails básicos):** centralização de orientações de pré-chegada, moradia, documentação, custos e funcionamento acadêmico.
+* **Mitigação de riscos legais e acadêmicos:** alertas claros sobre a obrigatoriedade do **visto de estudante** (evitando tentativas de matrícula apenas com passaporte/turismo e penalidades junto à Polícia Federal e MEC) e sobre a regra inegociável de **75% de frequência mínima**.
+* **Conformidade com a governança institucional:** fluxo administrativo desenhado para que a DRI prepare conteúdos e submeta ao crivo visual, textual e de imagem do Departamento de Marketing.
+* **Projeção internacional com privacidade:** divulgação de métricas agregadas de mobilidade e produção científica internacional sem expor dados pessoais de alunos (LGPD).
 
 ---
 
 ## 3. Descrição da Demanda
 
-A solução consiste em uma aplicação web responsiva (SPA) integrada à identidade visual e à estrutura oficial da Unifor, organizada por jornadas de público, com barra global de acessibilidade e sustentada por um **fluxo administrativo com governança de aprovação entre DRI e Marketing**.
+A demanda permanece sendo a criação de uma aplicação web responsiva para centralizar as jornadas de internacionalização da Unifor, apoiar a descoberta de oportunidades, orientar estudantes e docentes e organizar o relacionamento inicial com a DRI. A solução-alvo continua concebida como módulo integrado ao ambiente digital oficial da Unifor.
+
+Para validar essa visão, o projeto dispõe de um **protótipo web navegável em arquivo HTML único (`index.html`)**, com navegação entre páginas, formulários, filtros, simuladores, mapas e áreas restritas por perfil. Essa versão demonstra a experiência e os fluxos principais, mas ainda funciona de maneira independente do portal institucional: não possui banco de dados, serviço de autenticação institucional, integração com sistemas acadêmicos ou publicação real em servidor.
 
 ### 3.1. Públicos e Jornadas Principais
 
-* **Estude mundo afora com a Unifor (Estudantes da Unifor):** acessam o catálogo de oportunidades, inscrevem-se na chamada de **Intercâmbio Semestral** (com filtro obrigatório por curso), exploram o **Mapa de Convênios** e o **Catálogo por Continente**, utilizam o **Simulador de Elegibilidade**, fazem o **Quiz de Destinos** e o **Comparador**, consultam o **Guia de Saída**, registram manifestação de interesse e acompanham seus protocolos e linha do tempo em **Minha DRI**.
-* **Do mundo para a Unifor (Estudantes Estrangeiros):** consultam o **Guia de Mobilidade de Entrada** e o **Arrival Guide (EN)** com orientações sobre visto obrigatório, frequência mínima de 75%, etapas de candidatura, catálogo filtrável de disciplinas em inglês/português, vida em Fortaleza (bairros e orçamento) e canais de acolhimento.
-* **Docentes e Pesquisa Internacional (*Web Impact*):** acessam chamadas para docentes, visualizam o destaque e o repositório ilustrativo de publicações científicas da comunidade acadêmica da Unifor e consultam orientações sobre missões docentes e integridade científica em periódicos.
-* **Gestão de Interesses e Indicadores (Gestor DRI):** acompanha inscrições semestrais e manifestações de interesse por oportunidade, controla registros **não vistos** (destacados visualmente) e **interesses marcados com pino**, atualiza status de atendimento, compõe **esboços de notícias** para envio ao Marketing e atualiza os **6 indicadores agregados**.
-* **Governança Editorial, Convênios e Comunicação (Departamento de Marketing):** valida e publica esboços enviados pela DRI mediante **checklist obrigatório de 7 critérios** (ou devolve para ajustes com observação), publica e gerencia notícias diretamente na seção *Acontece na DRI*, e cadastra/edita/remove **instituições conveniadas, seus guias e URLs de mapa**.
+* **Estudantes da Unifor — mobilidade de saída:** na página inicial, acessam a jornada de estudante; consultam oportunidades, instituições conveniadas, mapa e detalhes de editais; utilizam o quiz e o comparador de destinos; simulam elegibilidade; consultam o Guia de Mobilidade de Saída; registram interesse em oportunidades e acompanham os registros em **Minha DRI**. Também podem iniciar a manifestação para a chamada demonstrativa de Intercâmbio Semestral 2027.1.
+* **Estudantes estrangeiros — mobilidade de entrada:** acessam a jornada *International Student* e o **Arrival Guide**, apresentado em inglês. O guia reúne orientações de candidatura e chegada, visto de estudante, frequência mínima de 75%, consulta demonstrativa de disciplinas por idioma, área e semestre, planejamento de moradia e custos em Fortaleza e canais de contato com a DRI. O código atual não contém um formulário próprio de candidatura Incoming; o direcionamento é feito por instruções e canais oficiais.
+* **Docentes da Unifor — mobilidade e pesquisa internacional:** consultam a página Pesquisa e Docência, oportunidades dirigidas ao público docente e uma vitrine demonstrativa de publicações científicas internacionais. No painel **Minha DRI DOCENTE**, acompanham interesses registrados e submetem artigos ou trabalhos para curadoria editorial do Marketing.
+* **Diretoria de Relações Internacionais (DRI):** utiliza um painel restrito para acompanhar interesses e inscrições demonstrativas, consultar e atualizar indicadores agregados da sessão, elaborar esboços de notícias, encaminhá-los ao Marketing e consultar o histórico de ações.
+* **Departamento de Marketing:** utiliza painel restrito para revisar conteúdos submetidos pela DRI, aprovar ou devolver esboços para ajustes, validar submissões científicas de docentes, cadastrar/editar convênios e seus guias, e publicar notícias demonstrativas.
+* **Visitantes e parceiros:** navegam pelo conteúdo público, consultam oportunidades, instituições, mapa, guias, histórias, metas e informações institucionais, sem necessidade de autenticação para essas consultas.
 
-### 3.2. Módulos do Produto
+### 3.2. Organização da Navegação e das Telas
 
-| Módulo | Rota / Acesso | Finalidade | Principais Recursos Implementados |
+A navegação superior do protótipo é composta por **Início**, **Oportunidades**, **Quiz de destinos**, **Guias**, **Pesquisa e Docência** e **Sobre a DRI**, além do acesso direto ao **Arrival Guide** em inglês. O botão de conta muda conforme o perfil autenticado e conduz à área correspondente.
+
+Alguns elementos previstos como áreas conceituais independentes na visão são apresentados como subseções de páginas existentes, e não como páginas autônomas:
+
+| Área conceitual | Como aparece no navegável |
+|---|---|
+| **Início** | Página inicial com apresentação institucional, três jornadas (Estudante Unifor, International Student e Pesquisa e Docência), histórias de estudantes, até três oportunidades mais recentes, chamadas para o quiz e guia de saída, seis notícias demonstrativas em “Acontece na DRI” e metas quantitativas agregadas. |
+| **Oportunidades** | Catálogo pesquisável com filtros por público, modalidade, situação e prazo; ordenação por prazo ou ordem alfabética; comparação de até três oportunidades; acesso aos detalhes, guias institucionais e mapa. |
+| **Elegibilidade** | Aba “Simulador de elegibilidade” dentro de Oportunidades. O usuário informa vínculo acadêmico, curso, PMG, idioma, percentual do curso concluído, passaporte e situação de reprovações; o resultado lista opções compatíveis ou os critérios não atendidos. |
+| **Instituições** | Aba “Mapa de Convênios”, dentro de Oportunidades, com mapa-múndi, seleção por regiões, zoom, pontos das instituições, ficha resumida e acesso ao guia da instituição. Também há catálogo por continente. |
+| **Janelas** | Chamada destacada de **Intercâmbio Semestral 2027.1**, apresentada na página inicial e no catálogo de Oportunidades. O botão “Inscrever-se” abre um fluxo em três etapas: seleção de curso e vaga compatível, preenchimento de matrícula/nome/e-mail institucional e confirmação com protocolo demonstrativo. |
+| **Histórias** | Seção “Histórias que inspiram” na página inicial, com quatro depoimentos demonstrativos/reproduzidos da área de alunos do site original da DRI. Não existe, nesta versão, um formulário para cadastrar novos depoimentos. |
+| **Dúvidas e contato** | Não há uma página independente de FAQ. As informações de contato, setores e canais de atendimento aparecem em “Sobre a DRI”, nos guias e em avisos contextuais. |
+
+### 3.3. Módulos do Produto e Implementação no Protótipo
+
+| Módulo | Finalidade | Recursos demonstrados no `index.html` | Situação no navegável |
 |---|---|---|---|
-| **Portal Integrado Unifor** | `#/` | Apresentar as jornadas da DRI dentro da identidade visual da Unifor. | Hero institucional, 3 cartões de jornada, vitrine das 3 oportunidades mais recentes, atalhos para Quiz e Guias, seção dinâmica *Acontece na DRI* e faixa de **6 indicadores agregados (Metas 2026)**. |
-| **Catálogo, Intercâmbio Semestral, Mapa e Simulador** | `#/oportunidades` (`?tab=oportunidades`, `mapa`, `elegibilidade`) e `#/oportunidades/:id` | Centralizar editais, chamada semestral, instituições conveniadas e verificação de elegibilidade. | Banner de **Intercâmbio Semestral 2027.1** com modal multi-etapa (filtro obrigatório de curso → formulário → protocolo); filtros por público, modalidade, situação, prazo e busca textual; **Mapa-Múndi SVG interativo** (zoom, pan, atalhos por região, arcos de Fortaleza) + **Catálogo por Continente** pesquisável; modais de **Guia da Instituição**; **Simulador de Elegibilidade** em tempo real; detalhe da oportunidade com verificação preliminar e registro de interesse. |
-| **Quiz & Comparador de Destinos** | `#/quiz` e `#/comparador` | Apoiar o estudante da Unifor na escolha do destino ideal sem exigir login. | Quiz orientativo em 4 etapas (Idioma, Orçamento qualitativo, Cultura, Objetivo) com recomendação automática; tabela comparativa lado a lado (por resultado do quiz ou seleção manual no catálogo) com link direto às oportunidades do país. |
-| **Guias de Mobilidade & Arrival Guide (EN)** | `#/guias` e `#/arrival-guide` | Prevenir erros legais/documentais e orientar a chegada em Fortaleza. | Página `/guias` em duas colunas (**Saída / Outgoing** e **Entrada / Incoming**) com alertas de visto, prazos consulares e 75% de frequência; `/arrival-guide` em inglês com navegação por âncoras, catálogo filtrável de disciplinas, guia de bairros/orçamento e bloco de anotação de sessão. |
-| **Docentes e Pesquisa (*Web Impact*)** | `#/docentes` | Fomentar a mobilidade docente e a visibilidade científica institucional. | Hero com artigo em destaque da produção acadêmica, lista numerada de 5 publicações científicas de referência, cards de mobilidade docente e integridade em periódicos, e acesso às chamadas docentes. |
-| **Sobre a DRI, Privacidade e Acessibilidade** | `#/sobre`, `#/privacidade`, `#/acessibilidade` | Garantir transparência, atendimento direto e inclusão digital. | Endereço, expediente, telefones, e-mails e 4 setores de atendimento (Outbound, Incoming, EducationUSA, Graduação em RI); política de privacidade (sessão volátil sem envio a servidores); barra superior persistente de **Alto Contraste** e **Escala de Fonte (A-, A+, A)**. |
-| **Minha DRI (Estudante)** | `#/minha-dri` | Permitir ao estudante acompanhar seus protocolos registrados. | Lista unificada de inscrições no Intercâmbio Semestral e interesses em editais, visualização da linha do tempo (`Recebida` → `Em orientação` → `Concluída`) e cancelamento com preservação no histórico (`Cancelada`). |
-| **Painel Gestor DRI** | `#/gestao` | Gerenciar manifestações de interesse, esboços de notícias e indicadores agregados. | Menu lateral com **Interesses** (sub-abas: *Inscrições e Interesses* com seletor por oportunidade, indicador de **não vistos** e atualização de status; *Interesses Marcados* via pino azul; *Esboço de Notícias para Marketing*) e **Indicadores** (edição dos 6 valores agregados). |
-| **Painel Marketing** | `#/marketing` | Exercer governança editorial, publicar notícias e manter a base de convênios/guias. | 3 abas: *Aprovar esboços da DRI* (checklist obrigatório de 7 critérios ou devolução com comentário); *Convênios, Guias e Mapa* (CRUD de instituições conveniadas com prévia de mapa embarcada); *Publicar notícia direto* (criação e remoção de notícias na Home). |
-| **Autenticação Demonstrativa e Painel Dev/Testes** | `#/login` e Seletor Flutuante | Permitir demonstração de perfis e verificação técnica das regras de negócio. | Login com credenciais demonstrativas para 5 perfis, alternador rápido de perfil no rodapé e **Painel Dev e Testes** (simulação de fluxos, geração de manifestação aleatória, CRUD de oportunidades de teste, suíte de 10 diagnósticos automatizados e snapshot JSON). |
+| **Portal e jornadas da DRI** | Apresentar as frentes de internacionalização e orientar cada público. | Página inicial com jornadas para estudante da Unifor, estudante internacional e docente; navegação principal, notícias e metas. | Implementado como experiência demonstrativa. A integração ao portal institucional ainda não existe. |
+| **Quiz e comparador de destinos** | Apoiar a escolha de destinos antes da candidatura. | Quiz de quatro etapas (idioma, orçamento, cultura e objetivo); apresentação de destinos ilustrativos; comparação de oportunidades selecionadas, limitada a três itens. | Implementado com dados de demonstração; as sugestões não constituem recomendação oficial nem garantem vaga. |
+| **Catálogo de oportunidades** | Centralizar oportunidades discentes, incoming e docentes. | Busca textual, filtros por público/modalidade/situação/prazo, ordenação e página de detalhes com instituição, destino, idioma, áreas, moradia, custos e links oficiais. | Implementado com registros demonstrativos sujeitos à validação da DRI. |
+| **Mapa e catálogo de instituições** | Facilitar a descoberta geográfica das instituições conveniadas. | Mapa-múndi interativo, pontos das instituições, navegação por regiões, zoom, detalhes e catálogo por continente. | Implementado; convênios, coordenadas e URLs precisam de validação institucional. |
+| **Simulador de elegibilidade** | Oferecer uma verificação preliminar de compatibilidade. | Formulário orientativo com PMG, curso, vínculo, idioma, percentual concluído, passaporte e reprovações; comparação com os critérios cadastrados para instituições. | Implementado como simulação local, sem consulta a histórico acadêmico ou validação documental. |
+| **Guias de mobilidade e alertas** | Reduzir dúvidas e prevenir falhas de preparação. | Guia de saída em português e Arrival Guide em inglês; instruções de candidatura, documentos, visto, frequência, cursos, moradia, custos e contato. | Implementado em conteúdo demonstrativo. Informações legais, acadêmicas e prazos devem ser confirmados pela DRI. |
+| **Janela de intercâmbio semestral** | Simular o recebimento de manifestações de candidatura a uma chamada. | Seleção de curso, filtragem de vagas compatíveis, escolha de instituição, formulário com matrícula/nome/e-mail e geração de protocolo demonstrativo. | Implementado para a chamada ilustrativa 2027.1. |
+| **Minha DRI — estudante** | Permitir acompanhamento individual dos registros. | Lista de interesses e inscrições semestrais, situação, histórico/linha do tempo, orientações recebidas e possibilidade de cancelar um interesse. | Implementado apenas durante a sessão atual. |
+| **Pesquisa e Docência** | Dar visibilidade à cooperação e à produção científica. | Página de publicações com filtro por área, detalhes/abstract/citação e links; oportunidades docentes; painel para submissão de publicação por URL ou PDF. | Implementado em caráter demonstrativo. Métricas e registros científicos precisam de conferência e autorização. |
+| **Minha DRI DOCENTE** | Apoiar o acompanhamento do docente. | Consulta aos interesses registrados pelo docente e acompanhamento das submissões científicas e do status de revisão. | Implementado durante a sessão atual. |
+| **Gestão DRI** | Organizar atendimento e preparação de conteúdo. | Abas de Interesses, Esboços, Indicadores e Histórico; seleção e acompanhamento de registros; alteração de situação; mensagens/orientações internas; edição de indicadores; criação e envio de esboços ao Marketing. | Implementado parcialmente como painel demonstrativo e sem comunicação externa real. |
+| **Painel Marketing** | Aplicar governança editorial e manter convênios. | Fila de revisão com checklist; aprovação ou solicitação de ajustes; revisão de publicações docentes; cadastro/edição de convênios e guias; URLs de mapa; publicação direta de notícias; histórico. | Implementado em memória de sessão; não efetiva publicação no portal institucional. |
+| **Privacidade e acessibilidade** | Explicitar limites de dados e apoiar leitura. | Página de privacidade, ausência de envio para servidor, controles de alto contraste e tamanho de fonte, além de link para pular ao conteúdo principal. | Implementado no protótipo; requisitos completos de acessibilidade e LGPD ainda dependem de avaliação institucional. |
 
-### 3.3. Diretrizes de Experiência, Governança e Conformidade
+### 3.4. Diretrizes de Experiência, Governança e Conformidade
 
-* **Integração Institucional (Sem Site Isolado):** O Portal opera sob a identidade visual oficial da Unifor/DRI (sistema visual com tokens cromáticos institucionais) como módulo integrado ao portal da Universidade.
-* **Governança Editorial e Divisão de Papéis (DRI + Marketing):** O Gestor DRI não publica notícias diretamente no ar; elabora esboços submetidos ao status `Aguardando Marketing`. O Marketing valida os esboços por meio de 7 critérios obrigatórios antes da publicação, além de deter autonomia para publicar notícias diretamente e gerenciar o cadastro de convênios, guias e URLs de mapa.
-* **Conformidade Estrita com a LGPD e Privacidade por Padrão:** É proibida a exibição pública de nomes, matrículas ou dados individuais de estudantes. O portal exibe exclusivamente 6 indicadores quantitativos agregados. No ambiente de demonstração, todos os dados operam exclusivamente em memória da sessão (sem persistência em `localStorage` nem envio a servidores).
-* **Separação entre Regra Legal Inegociável e Orientação Preliminar:** Normas legais e acadêmicas obrigatórias — **visto de estudante válido**, **75% de frequência mínima** e os **critérios mínimos obrigatórios de elegibilidade** — são destacadas de forma inequívoca, acompanhadas de aviso legal de que simulações e registros de interesse têm caráter orientativo e não substituem a conferência documental ou inscrição oficial.
-* **Tradução Estratégica Priorizada:** O inglês é mantido de forma prioritária na jornada de entrada (*Arrival Guide*), regras obrigatórias de matrícula/frequência, catálogo de disciplinas e conteúdos bilíngues (`PT / EN`) submetidos no fluxo editorial.
-* **Acessibilidade Integrada:** Controles globais de alto contraste e redimensionamento tipográfico (`A-`, `A+`, `A`), *skip-link*, foco visível, semântica ARIA e suporte a `prefers-reduced-motion` estão disponíveis em todas as telas.
+* **Integração institucional como objetivo:** a visão-alvo continua sendo um módulo integrado ao ambiente oficial da Unifor. O protótipo atual é um arquivo web independente e não deve ser descrito como integração já concluída.
+* **Governança de publicação:** a DRI prepara esboços de notícias e os encaminha ao Marketing. O Marketing revisa os itens com checklist, aprova ou devolve para ajustes. O painel também permite cadastrar convênios e publicar notícias demonstrativas. Essa operação altera apenas o estado do protótipo.
+* **Privacidade e LGPD:** a área pública apresenta métricas agregadas e não exibe dados individuais de estudantes. Dados pessoais inseridos nos formulários aparecem apenas nas áreas restritas de demonstração e não são enviados a servidores.
+* **Dados somente em memória:** interesses, inscrições, mensagens, esboços, convênios criados, notícias e alterações de métricas permanecem no estado da aplicação durante a sessão. Ao recarregar ou encerrar a página, o estado volta aos dados iniciais. Não há persistência em banco de dados ou armazenamento local para manter as operações.
+* **Autenticação simulada:** os perfis e o acesso às áreas restritas são demonstrados por credenciais/perfis de teste definidos no código. Não existe integração com SSO, diretório institucional ou sistema de matrícula.
+* **Conteúdo de demonstração:** oportunidades, datas, vagas, critérios de elegibilidade, indicadores, artigos e notícias não devem ser tratados como dados oficiais sem validação da DRI e das áreas responsáveis.
+* **Regras acadêmicas e migratórias:** o simulador e os guias são orientativos. A confirmação de visto, frequência, elegibilidade, documentação, aproveitamento de disciplinas e candidatura permanece sob os processos oficiais da Unifor e das instituições parceiras.
+* **Idioma:** a página Arrival Guide apresenta conteúdo em inglês e os recursos de chegada prioritários. A interface administrativa e a maior parte do conteúdo do protótipo permanecem em português; não há tradução automática ou gestão completa de versões multilíngues.
+
+### 3.5. Limites Identificados na Comparação com a Visão Original
+
+A análise do código identificou itens da visão original que não estão integralmente representados no navegável atual:
+
+1. **Integração com o portal oficial e SSO:** não implementada; o HTML é executado de forma independente e usa autenticação simulada.
+2. **Persistência e integração de dados:** não implementadas; não há backend, banco de dados, integração acadêmica, API de oportunidades ou envio real de mensagens/e-mails.
+3. **Candidatura Incoming:** o Arrival Guide orienta o estudante estrangeiro e direciona aos canais oficiais, mas não existe formulário próprio de candidatura/nomeação Incoming.
+4. **FAQ dedicado:** não há página específica de perguntas frequentes; dúvidas são encaminhadas para guias e informações de contato da DRI.
+5. **Histórias de estrangeiros e bolsas:** a página inicial contém quatro depoimentos de estudantes da Unifor. Não há, nesta versão, depoimentos próprios de estudantes estrangeiros recebidos, relato específico sobre Buddy Program ou história dedicada a bolsas de mobilidade.
+6. **Tradução estratégica:** o Arrival Guide está em inglês, mas não existe fluxo funcional para criar, revisar e manter versões traduzidas de todos os conteúdos.
+7. **Indicadores oficiais:** os números exibidos são metas ou valores ilustrativos editáveis no painel DRI, não métricas conectadas a uma base institucional verificada.
+
+Esses pontos devem permanecer registrados como requisitos de evolução ou validação, e não como funcionalidades já concluídas.
 
 ---
 
 ## 4. Partes Interessadas
 
-| Parte Interessada | Papel no Projeto | Necessidades e Responsabilidades |
-|---|---|---|
-| **Diretoria de Relações Internacionais (DRI)** | Stakeholder principal e área de negócio | Definir regras de mobilidade discente e docente; acompanhar inscrições semestrais e manifestações de interesse (triagem, status, marcação prioritária); redigir esboços de notícias para validação do Marketing; atualizar os indicadores agregados institucionais. |
-| **Departamento de Marketing (Unifor)** | Stakeholder de governança, comunicação e curadoria | Validar identidade visual, qualidade textual, fontes oficiais, LGPD, regras legais e versão em inglês por meio do checklist de 7 critérios; aprovar ou devolver esboços da DRI; publicar notícias diretamente no portal; cadastrar e manter instituições conveniadas, guias e URLs de localização no mapa. |
-| **Estudantes da Unifor** | Usuários finais (Mobilidade de Saída) | Explorar oportunidades e o Mapa de Convênios, simular elegibilidade, inscrever-se na chamada de Intercâmbio Semestral (com filtro por curso), usar o Quiz e Comparador de Destinos, consultar o Guia de Saída e acompanhar protocolos em Minha DRI. |
-| **Estudantes Estrangeiros** | Usuários finais (Mobilidade de Entrada) | Consultar o Guia de Entrada e o *Arrival Guide* em inglês sobre visto obrigatório, frequência mínima de 75%, disciplinas ofertadas em inglês/português e vida em Fortaleza. |
-| **Docentes da Unifor** | Usuários finais (Cooperação e Pesquisa) | Acessar chamadas docentes, consultar publicações científicas de referência da Unifor e orientações de integridade científica para periódicos internacionais (*web impact*). |
-| **Equipe de TI / Infraestrutura Unifor** | Stakeholder técnico | Orientar futura integração com o portal institucional, hospedagem, autenticação (SSO), segurança e conformidade LGPD. |
-| **Equipe de Desenvolvimento (Equipe 3)** | Equipe de projeto | Levantar e modelar requisitos, desenvolver o protótipo funcional (`index.html`), manter a suíte de testes diagnósticos internos e validar incrementos com os stakeholders. |
+As partes interessadas definidas na versão original são mantidas. A coluna de implementação explicita como cada grupo aparece no protótipo, sem alterar seu papel institucional.
+
+| Parte Interessada | Papel no Projeto | Necessidades e Responsabilidades originais | Relação com o navegável atual |
+|---|---|---|---|
+| **Diretoria de Relações Internacionais (DRI)** | Stakeholder principal e área de negócio | Definir regras de mobilidade discente e docente; elaborar rascunhos de editais, guias e comparativos; acompanhar manifestações de interesse; consolidar indicadores agregados. | Perfil de Gestor DRI com painel de interesses/inscrições, indicadores, esboços de notícias e histórico. A gestão é demonstrativa e restrita à sessão. |
+| **Departamento de Marketing (Unifor)** | Stakeholder de governança e aprovação | Validar identidade visual, qualidade textual, imagens e riscos institucionais; aprovar e efetivar a publicação de conteúdos no ecossistema oficial da Unifor. | Perfil de Marketing com fila de revisão, checklist, devolução para ajustes, publicação demonstrativa de notícias, curadoria de submissões científicas e manutenção de convênios. Não publica no portal real. |
+| **Estudantes da Unifor** | Usuários finais (Mobilidade de Saída) | Descobrir destinos compatíveis (via quiz e comparativos), entender custos, prazos consulares e requisitos acadêmicos, verificar elegibilidade e registrar interesse. | Jornada de estudante, catálogo, quiz, comparador, simulador, guia de saída, janela de intercâmbio e painel Minha DRI. |
+| **Estudantes Estrangeiros** | Usuários finais (Mobilidade de Entrada) | Consultar conteúdos essenciais em inglês sobre visto de estudante, disciplinas em outros idiomas, frequência de 75% e vida em Fortaleza (moradia e proximidades). | Jornada International Student e Arrival Guide em inglês, com regras, etapas, filtros demonstrativos de disciplinas, orientações sobre Fortaleza e contato. A candidatura Incoming não é submetida pelo protótipo. |
+| **Docentes da Unifor** | Usuários finais (Cooperação e Pesquisa) | Acessar oportunidades de intercâmbio docente, parcerias internacionais e informações sobre periódicos científicos para elevar o *web impact* institucional. | Página Pesquisa e Docência, oportunidades com público docente, Minha DRI DOCENTE e formulário de submissão de publicações para curadoria. |
+| **Equipe de TI / Infraestrutura Unifor** | Stakeholder técnico | Orientar integração com o portal institucional, hospedagem, autenticação (SSO), segurança e conformidade LGPD. | A integração técnica ainda não está implementada. A equipe de TI permanece responsável por avaliar hospedagem, SSO, backend, proteção de dados e integração ao ambiente institucional em uma etapa futura. |
+| **Equipe de Desenvolvimento (Equipe 3)** | Equipe de projeto | Levantar e modelar requisitos, priorizar backlog, desenvolver o MVP alinhado às restrições institucionais e validar incrementos. | Responsável pelo protótipo HTML/JavaScript, navegação entre jornadas, fluxos interativos, painéis demonstrativos e compatibilização deste documento com o código. |
 
 ---
 
 ## 5. Personas
 
 ### 5.1. Lucas — Estudante da Unifor (Mobilidade de Saída)
-* **Descrição:** Estudante de graduação interessado em intercâmbio, mas indeciso sobre qual país escolher e com dúvidas sobre requisitos acadêmicos, custos de manutenção e trâmites consulares.
-* **Objetivos:** Verificar rapidamente se atende aos critérios mínimos (PMG ≥ 7,0, ≥ 30% do curso, passaporte válido, sem reprovações), filtrar vagas do Intercâmbio Semestral para o seu curso, comparar destinos e acompanhar o protocolo de interesse.
-* **Dores:** Dúvida entre países; confusão entre passaporte e visto de estudante; incerteza sobre quais universidades conveniadas aceitam seu curso e nível de idioma.
-* **Necessidades no Portal:** Simulador de elegibilidade, modal de inscrição no Intercâmbio Semestral filtrado por curso, Mapa de Convênios com catálogo por continente, Quiz/Comparador e painel *Minha DRI*.
+* **Descrição:** Estudante de graduação interessado em intercâmbio, mas indeciso sobre qual país escolher e desinformado sobre custos de manutenção e trâmites consulares.
+* **Objetivos:** Descobrir destinos alinhados ao seu perfil, comparar custo de vida e cultura, verificar elegibilidade preliminar e organizar prazos com antecedência.
+* **Dores:** Dúvida entre países; confusão entre passaporte e visto de estudante; desconhecimento sobre prazos de envio de documentos a consulados.
+* **Necessidades no PUMI:** Quiz interativo de afinidade, fichas comparativas de destinos, alertas de vistos/prazos e verificador preliminar de elegibilidade.
 
 ### 5.2. Claire — Estudante Estrangeira (Mobilidade de Entrada)
 * **Descrição:** Universitária estrangeira que deseja realizar mobilidade acadêmica na Unifor em Fortaleza.
-* **Objetivos:** Entender em inglês como funciona a candidatura, filtrar disciplinas ofertadas em inglês/português por área e semestre, planejar moradia/orçamento em Fortaleza e cumprir as regras migratórias e acadêmicas.
-* **Dores:** Falta de informações práticas sobre bairros próximos ao campus (Edson Queiroz, Aldeota, Meireles); risco de viajar sem visto de estudante adequado ou desconhecer a regra de 75% de frequência.
-* **Necessidades no Portal:** *Arrival Guide* em inglês com catálogo filtrável de disciplinas, alertas claros sobre visto e 75% de frequência, orientações de vida em Fortaleza e bloco de anotações pessoais.
+* **Objetivos:** Entender em inglês como funciona a candidatura, quais disciplinas são ofertadas fora do português, onde morar perto do campus e quais regras acadêmicas e migratórias precisa cumprir.
+* **Dores:** Falta de informações práticas sobre bairros, moradia e entorno da Unifor; risco de viajar sem o visto de estudante adequado ou estranhar a exigência de 75% de frequência.
+* **Necessidades no PUMI:** Manual do estrangeiro em inglês, guia de localização/moradia em Fortaleza e alertas claros sobre visto obrigatório e 75% de frequência.
 
-### 5.3. Camila — Profissional / Gestora da DRI
-* **Descrição:** Gestora/analista da DRI que acompanha manifestações de interesse, organiza inscrições semestrais, redige comunicações institucionais e mantém os indicadores públicos atualizados.
-* **Objetivos:** Identificar rapidamente novos interesses ainda não vistos, priorizar atendimentos com marcação, atualizar status de protocolos, enviar esboços de notícias bem estruturados ao Marketing e manter as 6 metas institucionais atualizadas sem expor dados pessoais.
-* **Dores:** Volume alto de dúvidas básicas repetitivas; dificuldade de controlar quais interesses já foram visualizados e de alinhar publicações ao fluxo de aprovação do Marketing.
-* **Necessidades no Portal:** Painel *Gestor DRI* com filtro por oportunidade, destaque de registros **Não vistos**, marcação com pino em *Interesses Marcados*, compositor de *Esboço de Notícias* e editor de *Indicadores agregados*.
+### 5.3. Camila — Profissional da DRI
+* **Descrição:** Analista da DRI que atende dúvidas de alunos e docentes, organiza editais e prepara comunicações institucionais.
+* **Objetivos:** Reduzir o volume de e-mails repetitivos sobre dúvidas básicas, manter minutas de editais e guias organizadas e submeter atualizações ao Marketing com agilidade.
+* **Dores:** Retrabalho respondendo às mesmas perguntas sobre moradia, vistos e prazos; necessidade de alinhar publicações ao fluxo de aprovação do Marketing sem expor dados pessoais (LGPD).
+* **Necessidades no PUMI:** Ambiente de gestão de rascunhos com fluxo de aprovação para o Marketing, centralização de guias FAQ e painel de manifestações de interesse.
 
 ### 5.4. Prof. Roberto — Docente da Unifor
-* **Descrição:** Professor pesquisador interessado em cooperação internacional, mobilidade docente e publicação de artigos científicos no exterior.
-* **Objetivos:** Consultar chamadas para docentes, visualizar exemplos de produção acadêmica internacional da Unifor e seguir boas práticas na seleção de periódicos qualificados.
-* **Dores:** Dispersão de informações sobre chamadas docentes e falta de referência consolidada sobre cooperação e integridade científica (*web impact*).
-* **Necessidades no Portal:** Seção dedicada *Docentes e Pesquisa* com destaque de publicação, repositório de referência, orientações de integridade editorial e acesso filtrado às oportunidades docentes.
+* **Descrição:** Professor pesquisador interessado em cooperação internacional, intercâmbio docente e publicação de artigos no exterior.
+* **Objetivos:** Encontrar oportunidades de mobilidade para docentes e identificar periódicos científicos internacionais qualificados sem custos proibitivos.
+* **Dores:** Falta de visibilidade centralizada sobre ações voltadas a docentes e dificuldade para mapear revistas recomendadas que contribuam para o *web impact* da Unifor.
+* **Necessidades no PUMI:** Vitrine dedicada à mobilidade docente, parcerias de pesquisa e curadoria de periódicos internacionais.
 
 ### 5.5. Mariana — Analista de Marketing da Unifor
-* **Descrição:** Profissional responsável por zelar pela identidade visual, qualidade textual, conformidade legal e atualização do portfólio institucional da DRI no portal da Unifor.
-* **Objetivos:** Validar todos os esboços submetidos pela DRI sob critérios objetivos antes de irem ao ar, publicar notícias institucionais com agilidade e manter o cadastro de instituições conveniadas, guias e mapas atualizado e padronizado.
-* **Dores:** Publicações sem revisão visual/editorial prévia, informações desatualizadas de convênios e risco de violação à LGPD ou às regras de visto/frequência.
-* **Necessidades no Portal:** Painel *Marketing* com fila de revisão e checklist obrigatório de 7 critérios, devolução comentada para ajustes, publicação direta de notícias e CRUD completo de *Convênios, Guias e Mapa* com prévia geográfica.
+* **Descrição:** Profissional responsável por zelar pela identidade visual, qualidade textual e segurança institucional dos canais digitais da Unifor.
+* **Objetivos:** Garantir que toda página, edital ou guia publicado pela DRI siga os padrões gráficos da Unifor, não contenha erros ou riscos de imagem e respeite a LGPD.
+* **Dores:** Publicações despadronizadas ou sem revisão editorial prévia.
+* **Necessidades no PUMI:** Fila de revisão e aprovação editorial onde possa validar, solicitar ajustes ou aprovar a publicação dos conteúdos submetidos pela DRI.
 
 ---
 
 ## 6. Necessidades e Funcionalidades
 
-### Necessidade 1 — Descobrir destinos, oportunidades, convênios e visibilidade internacional
+A tabela abaixo mantém a organização por necessidades da visão original e registra a forma concreta como cada funcionalidade aparece no navegável. “Implementada” significa que o fluxo pode ser percorrido no protótipo; não significa que exista integração com sistemas institucionais ou processamento em servidor.
 
-| ID | Funcionalidade | Descrição | Escopo | Atores | Valor |
+**Legenda de situação:**
+- **Implementada (demonstração):** existe interação funcional no HTML, com dados em memória ou conteúdo de exemplo.
+- **Parcial:** há tela, conteúdo ou fluxo inicial, mas falta parte do escopo previsto na visão.
+- **Não implementada:** não foi identificada no código analisado; permanece como evolução futura.
+
+### Necessidade 1 — Descobrir destinos, oportunidades e visibilidade internacional
+
+| ID | Funcionalidade | Implementação observada no `index.html` | Situação | Atores | Valor |
 |---|---|---|---|---|---|
-| F1.1 | Portal integrado por jornadas e notícias | Página inicial integrada à marca Unifor com 3 jornadas (*Estudante Unifor*, *International Student*, *Docentes*), 3 oportunidades mais recentes e seção dinâmica *Acontece na DRI* alimentada pelas publicações aprovadas/diretas do Marketing. | Incluída | Todos os visitantes | Alto |
-| F1.2 | Catálogo de oportunidades com filtros e ordenação | Listagem de editais (próprios e parceiros como Santander) com busca textual, ordenação (*Prazo mais próximo* / *Ordem alfabética*), filtros por público, modalidade, situação e prazo, chips de status e seleção para comparação. | Incluída | Estudante Unifor, docente, visitante | Alto |
-| F1.3 | Mapa de Convênios interativo e Catálogo por Continente | Mapa-múndi SVG interativo com pan, zoom, reset, atalhos por continente/região, arcos a partir de Fortaleza, tooltips e card da instituição selecionada, integrado ao **Catálogo por Continente** com busca própria e acesso ao **Guia da Instituição**. | Incluída | Todos os visitantes | Alto |
-| F1.4 | Quiz de destinos (4 etapas) | Questionário orientativo sem login (Idioma, Orçamento qualitativo, Cultura e Objetivo) com barra de progresso e algoritmo de pontuação que sugere os 2 destinos mais compatíveis. | Incluída | Estudante Unifor, visitante | Alto |
-| F1.5 | Comparador de destinos | Tabela comparativa lado a lado (idioma, manutenção estimada/mês, cultura, ponto positivo, ponto de atenção, instituições e visto) preenchida pelo Quiz ou por destinos marcados manualmente no catálogo. | Incluída | Estudante Unifor, visitante | Alto |
-| F1.6 | Vitrine docente e produção científica (*Web Impact*) | Seção dedicada com artigo em destaque, lista de 5 publicações científicas de referência da comunidade acadêmica da Unifor, orientações de mobilidade docente e integridade científica em periódicos, além de link para chamadas docentes. | Incluída | Docente Unifor, visitante | Alto |
-| F1.7 | Indicadores agregados (Metas 2026 — LGPD) | Faixa institucional exibindo 6 métricas numéricas agregadas (estudantes enviados, recebidos, traduções, disciplinas em língua estrangeira, exames de proficiência e dupla titulação), sem dados pessoais. | Incluída | Todos os visitantes | Médio |
+| F1.1 | Portal integrado por jornadas | Página inicial com três jornadas (Estudante Unifor, International Student e Pesquisa e Docência), navegação principal e acesso às áreas informativas. A integração com o portal Unifor permanece como arquitetura-alvo. | Parcial | Todos os visitantes | Alto |
+| F1.2 | Quiz / Assistente interativo de destinos | Questionário de quatro etapas sobre idioma, orçamento, cultura e objetivo. Ao concluir, leva à página de comparação de destinos. | Implementada (demonstração) | Estudante Unifor | Alto |
+| F1.3 | Fichas comparativas de destinos | Página de comparação com sugestões ilustrativas e comparação de oportunidades selecionadas (até três), com instituição, destino, modalidade, idioma, prazo e situação. | Implementada (demonstração) | Estudante Unifor, visitante | Alto |
+| F1.4 | Catálogo de oportunidades e mapa | Catálogo com busca textual, filtros por público/modalidade/situação/prazo, ordenação, detalhe de oportunidade; mapa-múndi, filtros regionais, ficha da instituição e catálogo por continente. | Implementada (demonstração) | Estudante Unifor, estudante estrangeiro, docente, visitante | Alto |
+| F1.5 | Vitrine docente e publicação científica | Página de Pesquisa e Docência com artigos e detalhes de publicação; filtros por área; submissão docente por URL ou PDF; fila de curadoria no Marketing. | Parcial | Docente Unifor, Marketing | Alto |
+| F1.6 | Indicadores agregados (LGPD) | Metas e números demonstrativos na página inicial; área DRI permite editar valores agregados da sessão. Não há integração com dados institucionais oficiais. | Parcial | Todos os visitantes, DRI | Médio |
+| F1.7 | Histórias de mobilidade | Página inicial exibe quatro depoimentos de estudantes da Unifor. Não há cadastro de histórias nem depoimentos específicos de estrangeiros ou de bolsas de mobilidade. | Parcial | Todos os visitantes | Médio |
 
-### Necessidade 2 — Simular elegibilidade, orientar regras legais/acadêmicas e contexto local
+### Necessidade 2 — Orientar sobre regras legais, acadêmicas e contexto local
 
-| ID | Funcionalidade | Descrição | Escopo | Atores | Valor |
+| ID | Funcionalidade | Implementação observada no `index.html` | Situação | Atores | Valor |
 |---|---|---|---|---|---|
-| F2.1 | Simulador de elegibilidade em tempo real | Aba dedicada em `/oportunidades?tab=elegibilidade` que avalia vínculo, curso na Unifor, PMG (slider 0–10), idioma/CEFR e 3 requisitos obrigatórios (≥ 30% do curso, passaporte válido, sem reprovações), bloqueando opções quando não atendidos os critérios mínimos e exibindo instituições compatíveis com pontos de atenção. | Incluída | Estudante Unifor | Alto |
-| F2.2 | Verificação preliminar por edital | Formulário de autodeclaração na página de detalhe da oportunidade (vínculo, PMG e proficiência CEFR) com retorno imediato e aviso legal orientativo. | Incluída | Estudante Unifor | Alto |
-| F2.3 | Guias de mobilidade lado a lado (Saída e Entrada) | Página `/guias` em duas colunas: *Guia de Mobilidade de Saída (Outgoing)* com alertas consulares (visto vs. passaporte) e *Guia de Mobilidade de Entrada (Incoming)* com alertas de visto obrigatório e 75% de frequência. | Incluída | Estudante Unifor, docente, estrangeiro | Alto |
-| F2.4 | Arrival Guide (EN) e catálogo filtrável de disciplinas | Guia em inglês com âncoras, destaque para visto e 75% de frequência, catálogo de disciplinas filtrável por idioma, área e semestre, guia de vida em Fortaleza (bairros e orçamento) e campo de anotação de sessão. | Incluída | Estudante estrangeiro | Alto |
-| F2.5 | Direcionamento oficial e diretório de contatos da DRI | Links para canais oficiais de candidatura nos editais e página *Sobre a DRI* com endereço, expediente, telefones, e-mails e 4 setores específicos (Outbound, Incoming, EducationUSA e Coordenação de RI). | Incluída | Todos os visitantes | Alto |
+| F2.1 | Guia de saída e alertas consulares | Guia de Mobilidade de Saída para estudantes e docentes, com etapas e orientações sobre documentação, proficiência, seguro, visto e prazos. | Implementada (conteúdo demonstrativo) | Estudante Unifor, docente | Alto |
+| F2.2 | Manual do estrangeiro e contexto Fortaleza | Arrival Guide em inglês, com regras de chegada, etapas de candidatura, filtros de cursos por idioma/área/semestre, dicas de moradia, bairros, planejamento de custos e contatos. | Parcial | Estudante estrangeiro | Alto |
+| F2.3 | Quadro de regras inegociáveis vs. flexibilidades | Avisos de visto de estudante obrigatório e frequência mínima de 75%; os guias também diferenciam orientações gerais de decisões acadêmicas a confirmar com a DRI. | Implementada (informativa) | Estudante estrangeiro, estudante Unifor | Alto |
+| F2.4 | Verificação preliminar de elegibilidade | Simulador com vínculo, curso, PMG, idioma, percentual concluído, passaporte e reprovações; compara as informações declaradas com critérios cadastrados das instituições. | Implementada (demonstração) | Estudante Unifor | Alto |
+| F2.5 | Direcionamento para candidatura oficial | Detalhes de oportunidades e guias fornecem links para editais, parceiros e páginas institucionais. O protótipo não submete candidaturas aos sistemas externos. | Parcial | Estudante Unifor, estrangeiro, docente | Alto |
+| F2.6 | Candidatura Incoming | O Arrival Guide apresenta instruções e contatos para estudantes internacionais, mas não existe formulário de candidatura/nomeação Incoming no código atual. | Não implementada | Estudante estrangeiro, DRI | Alto |
+| F2.7 | Central de dúvidas / FAQ | O conteúdo de contato e os canais por setor são apresentados em Sobre a DRI e nos guias; não existe uma base de perguntas frequentes independente. | Não implementada como FAQ | Todos os públicos | Médio |
 
-### Necessidade 3 — Inscrever-se em chamadas, acompanhar interesses e governar conteúdos (DRI + Marketing)
+### Necessidade 3 — Registrar interesse e governar publicações (DRI + Marketing)
 
-| ID | Funcionalidade | Descrição | Escopo | Atores | Valor |
+| ID | Funcionalidade | Implementação observada no `index.html` | Situação | Atores | Valor |
 |---|---|---|---|---|---|
-| F3.1 | Inscrição no Intercâmbio Semestral (Modal Multi-etapa) | Faixa destacada na página de Oportunidades que abre fluxo em 3 etapas: (1) seleção obrigatória do curso na Unifor para filtrar instituições compatíveis e vagas abertas; (2) preenchimento de matrícula, nome e e-mail institucional; (3) emissão de protocolo (`SEM-27-...`). | Incluída | Estudante Unifor | Alto |
-| F3.2 | Manifestação de interesse e painel Minha DRI | Registro de interesse na página do edital (mediante login e aceite do caráter orientativo, gerando protocolo `DRI-2026-...`), com acompanhamento em *Minha DRI* (lista unificada de inscrições semestrais e interesses, linha do tempo e cancelamento com histórico). | Incluída | Estudante Unifor | Alto |
-| F3.3 | Gestão de interesses e inscrições pelo Gestor DRI | Seleção por oportunidade/chamada, banner e contador de registros **Não vistos** (destaque azul até atualização de status), alteração de status inline (`Inscrito`/`Em análise DRI`/`Aprovado` ou `Recebida`/`Em orientação`/`Concluída`/`Cancelada`) e marcação prioritária via pino azul na sub-aba *Interesses Marcados*. | Incluída | Gestor DRI | Alto |
-| F3.4 | Composição de esboços de notícias pela DRI | Sub-aba *Esboço de Notícias para Marketing* permitindo ao Gestor DRI criar, editar, salvar rascunhos (`PT` ou `PT / EN`), enviar para revisão (`Aguardando Marketing`) e visualizar observações quando devolvidos para ajustes. | Incluída | Gestor DRI | Alto |
-| F3.5 | Atualização de indicadores agregados | Aba *Indicadores* no painel do Gestor DRI para editar os 6 valores quantitativos agregados exibidos publicamente na página inicial. | Incluída | Gestor DRI | Médio |
-| F3.6 | Revisão editorial com checklist de 7 critérios (Marketing) | Aba *Aprovar esboços da DRI* onde o Marketing só consegue publicar após marcar os 7 critérios obrigatórios (publicando imediatamente em *Acontece na DRI*), ou devolve ao Gestor DRI com justificativa obrigatória. | Incluída | Analista de Marketing | Alto |
-| F3.7 | Gestão de convênios, guias e mapa (Marketing) | Aba *Convênios, Guias e Mapa* onde o Marketing cadastra, edita e remove instituições conveniadas, redige seus guias (resumo, moradia, documentação) e indexa a URL de localização com prévia de mapa embarcada, refletindo no Mapa, Catálogo por Continente e Simulador. | Incluída | Analista de Marketing | Alto |
-| F3.8 | Publicação direta de notícias (Marketing) | Aba *Publicar notícia direto* permitindo ao Marketing publicar e remover notícias diretamente na seção *Acontece na DRI*. | Incluída | Analista de Marketing | Médio |
-
-### Necessidade 4 — Garantir acessibilidade, privacidade e validação do protótipo
-
-| ID | Funcionalidade | Descrição | Escopo | Atores | Valor |
-|---|---|---|---|---|---|
-| F4.1 | Recursos globais de acessibilidade | Barra fixa superior em todas as páginas com alternância de **Alto Contraste**, escala de fonte (`A-`, `A+`, `A`), *skip-link*, foco visível e página dedicada `/acessibilidade`. | Incluída | Todos os usuários | Alto |
-| F4.2 | Transparência e privacidade de sessão | Página `/privacidade` detalhando a ausência de envio de dados a servidores, não identificação individual e uso exclusivamente em memória durante a sessão. | Incluída | Todos os usuários | Médio |
-| F4.3 | Seletor de perfis e Painel Dev e Testes | Ferramentas de demonstração e validação: login demonstrativo (`/login`), alternador de perfis no rodapé e modal *Painel Dev e Testes* com simulação de fluxos, geração de manifestação aleatória, gestão de oportunidades de teste, suíte de 10 verificações diagnósticas e exportação de snapshot JSON. | Incluída (ambiente demo) | Equipe de Desenvolvimento / Avaliadores | Médio |
+| F3.1 | Manifestação simplificada de interesse | Usuário autenticado abre modal na página de detalhe, confirma ciência e registra interesse. O código gera identificador demonstrativo, evita duplicidade ativa e mostra notificação temporária no canto inferior direito. | Implementada (demonstração) | Estudante Unifor, docente | Alto |
+| F3.2 | Gestão de manifestações pela DRI | Painel DRI permite selecionar oportunidade/chamada, visualizar interesses e inscrições, marcar registros, alterar situação, registrar orientação/mensagem e consultar o histórico. | Implementada (demonstração) | Profissional da DRI | Alto |
+| F3.3 | Gestão de rascunhos pela DRI | A DRI pode compor, salvar, editar e encaminhar esboços de notícias ao Marketing, acompanhando status e observações. A manutenção integral de editais e guias pela DRI não está contemplada no painel. | Parcial | Profissional da DRI | Alto |
+| F3.4 | Fluxo de aprovação e publicação (Marketing) | Marketing recebe esboços, revisa checklist institucional, aprova ou solicita ajustes; também revisa publicações científicas, mantém convênios/guias e publica notícias demonstrativas. | Parcial | Analista de Marketing, DRI, docente | Alto |
+| F3.5 | Gestão de tradução estratégica | O Arrival Guide contém conteúdo em inglês e os rascunhos podem indicar idioma, mas não existe workflow completo de tradução/revisão de todas as páginas. | Parcial | Profissional da DRI, Marketing | Médio |
+| F3.6 | Inscrição na janela semestral | Modal “Intercâmbio Semestral 2027.1” com três etapas, filtro obrigatório por curso, escolha de instituição/vaga e formulário com matrícula, nome e e-mail institucional; apresenta confirmação e protocolo demonstrativo. | Implementada (demonstração) | Estudante Unifor, DRI | Alto |
+| F3.7 | Acompanhamento pelo usuário | Minha DRI apresenta interesses, inscrições semestrais, mensagens/orientações e linha do tempo; permite iniciar o cancelamento de interesse. Minha DRI DOCENTE apresenta interesses e submissões científicas. | Implementada (demonstração) | Estudante Unifor, docente | Alto |
+| F3.8 | Controle de acesso por perfil | Áreas de Estudante, Docente, DRI e Marketing são condicionadas ao perfil autenticado. O login é simulado com contas demonstrativas, sem SSO ou validação no diretório Unifor. | Parcial | Todos os perfis internos | Alto |
 
 ---
 
 ## 7. Regras de Negócio
 
-| ID | Regra | Descrição |
+| ID | Regra | Descrição e aplicação no navegável |
 |---|---|---|
-| **RN01** *(Obrigatória)* | **Governança de Publicação (Marketing)** | Nenhum esboço de notícia ou conteúdo criado pela DRI pode ser publicado diretamente no ambiente público sem passar pelo status `Aguardando Marketing` e pela validação integral do Departamento de Marketing. |
-| **RN02** *(Obrigatória)* | **Privacidade e Anonimização (LGPD)** | É estritamente proibida a divulgação pública de nomes, matrículas, fotos não autorizadas ou dados individuais de intercambistas; apenas estatísticas quantitativas agregadas são exibidas, e no ambiente demonstrativo nenhum dado pessoal é persistido fora da memória da sessão. |
-| **RN03** *(Obrigatória)* | **Obrigatoriedade de Visto de Estudante** | Todo conteúdo voltado à mobilidade de entrada (*Guia de Entrada* e *Arrival Guide*) deve alertar que a matrícula na Unifor exige **visto de estudante válido**, não sendo permitida matrícula apenas com passaporte ou visto de turismo. |
-| **RN04** *(Obrigatória)* | **Frequência Mínima Inegociável (75%)** | Os guias acadêmicos devem explicitar que a aprovação nas disciplinas da Unifor exige, além das notas requeridas, **frequência mínima obrigatória de 75%**, regra não negociável. |
-| **RN05** | **Antecedência Consular e Prazos** | Editais, guias de saída e detalhes de oportunidades devem destacar que passaporte não substitui visto e que carta de aceite, documentação consular, seguro e passagens exigem planejamento antecipado. |
-| **RN06** *(Obrigatória)* | **Caráter Orientativo da Elegibilidade e do Interesse** | A simulação/verificação preliminar de elegibilidade (incluindo PMG) e o registro de interesse são estritamente orientativos: não garantem vaga, bolsa ou aprovação e não substituem a conferência documental nem a candidatura oficial junto à DRI. |
-| **RN07** | **Escopo Viável de Idiomas** | O idioma inglês é obrigatório nos conteúdos essenciais voltados ao público internacional (*Arrival Guide*, regras de visto/frequência e catálogo de disciplinas) e suportado de forma opcional (`PT / EN`) nos esboços editoriais. |
-| **RN08** | **Critérios Mínimos Obrigatórios no Simulador de Elegibilidade** | Para estudantes de graduação e pós-graduação no Simulador de Elegibilidade, a compatibilidade com instituições exige o atendimento simultâneo de 4 critérios obrigatórios: **PMG ≥ 7,0** (escala 0 a 10), **mínimo de 30% do curso concluído**, **passaporte válido** e **nenhuma reprovação anterior no curso**; o não atendimento de qualquer item bloqueia a listagem e exibe os motivos. |
-| **RN09** | **Filtro Obrigatório de Curso no Intercâmbio Semestral** | Na chamada de Intercâmbio Semestral (2027.1), a seleção do curso na Unifor é obrigatória na etapa 1 para filtrar em tempo real apenas as instituições conveniadas compatíveis com a graduação/área do estudante antes do preenchimento do formulário. |
-| **RN10** | **Checklist de 7 Critérios e Devolução Justificada (Marketing)** | A aprovação de um esboço da DRI pelo Marketing exige a marcação dos **7 critérios obrigatórios** (identidade visual, clareza textual, links oficiais, imagens autorizadas/ausentes, ausência de dados pessoais, destaque a visto/frequência e versão essencial em inglês); para devolver um esboço (`Ajustes solicitados`), o preenchimento de comentário explicativo é obrigatório. |
-| **RN11** | **Controle de Leitura (Não Visto / Visto) na Gestão DRI** | Toda nova inscrição semestral ou manifestação de interesse entra no painel do Gestor DRI marcada como **Não vista** (com destaque visual e contagem agregada) e passa automaticamente a **Visto** quando o Gestor DRI atualiza seu status. |
+| **RN01** | **Governança de Publicação (Marketing)** | Esboços de notícias criados pela DRI são encaminhados para revisão do Marketing. A publicação demonstrativa depende da aprovação e do checklist editorial. A efetivação no portal oficial ainda não existe. |
+| **RN02** | **Privacidade e Anonimização (LGPD)** | A área pública utiliza indicadores agregados e não exibe nomes, matrículas ou registros individuais. Dados inseridos em áreas restritas permanecem apenas na memória da sessão e não são enviados a servidor. A implantação deverá definir armazenamento, controle de acesso, retenção e base legal conforme LGPD. |
+| **RN03** | **Obrigatoriedade de Visto de Estudante** | Conteúdos voltados à mobilidade de entrada alertam que a matrícula exige visto de estudante válido; passaporte ou visto de turismo, isoladamente, não substituem essa exigência. A orientação exibida deve ser validada pela área institucional competente antes da publicação oficial. |
+| **RN04** | **Frequência Mínima Inegociável** | Os guias de chegada destacam frequência mínima de **75%** para aprovação nas disciplinas, além dos critérios de avaliação. |
+| **RN05** | **Antecedência Consular e Prazos** | Guias e detalhes das oportunidades orientam o estudante a conferir carta de aceite, documentos, prazos consulares, seguro e passagens com antecedência. Datas e chamadas do protótipo são ilustrativas. |
+| **RN06** | **Caráter Orientativo da Elegibilidade** | Simulador e autodeclaração apresentam compatibilidade preliminar com base nos dados informados e nos critérios demonstrativos cadastrados. Não garantem aprovação, vaga, bolsa ou substituem a conferência oficial da DRI. |
+| **RN07** | **Escopo Viável de Idiomas** | O Arrival Guide em inglês contempla informações essenciais para incoming. A interface geral e as áreas administrativas permanecem majoritariamente em português; não há tradução integral nem workflow automatizado de tradução. |
+| **RN08** | **Dados demonstrativos do protótipo** | Vagas, prazos, instituições, cursos, publicações, depoimentos, notícias e indicadores devem ser tratados como dados de demonstração até serem confirmados e autorizados pelos responsáveis institucionais. |
+| **RN09** | **Dados transitórios na versão navegável** | As operações do protótipo são armazenadas no estado em memória da página. Recarregar ou encerrar a página restaura os dados iniciais e elimina alterações da sessão; esse comportamento não representa a persistência necessária para uma futura implantação. |
+| **RN10** | **Autenticação de demonstração** | O controle de perfis simula acesso às áreas restritas. A versão de produção deverá substituir as credenciais demonstrativas por autenticação institucional segura, preferencialmente integrada ao SSO definido pela TI. |
+| **RN11** | **Candidatura oficial separada da manifestação de interesse** | O registro de interesse em oportunidade e a inscrição demonstrativa na chamada semestral não substituem candidatura, nomeação, envio de documentos ou aceite oficial pelos canais da Unifor e da instituição de destino. |
 
 ---
 
 ## 8. Arquitetura e Diagramas
 
-### 8.1. Visão Arquitetural da Implementação (`index.html`)
-
-A aplicação foi implementada como uma **Single-Page Application (SPA) autocontida** em arquivo único (`index.html`), utilizando **HTML5 semântico, CSS3 com Design Tokens (OKLCH)** e **JavaScript Vanilla (`"use strict"`)**, sem dependências externas de runtime:
-
-* **Roteamento Client-Side por Hash:** gerencia todas as rotas públicas (`#/`, `#/oportunidades`, `#/oportunidades/:id`, `#/quiz`, `#/comparador`, `#/guias`, `#/arrival-guide`, `#/docentes`, `#/sobre`, `#/privacidade`, `#/acessibilidade`, `#/login`) e áreas restritas por perfil (`#/minha-dri`, `#/gestao`, `#/marketing`), com controle de acesso baseado na sessão ativa (`appState.auth`).
-* **Estado Reativo em Memória (Volátil):** centralizado em `appState.store` (oportunidades, instituições conveniadas, inscrições semestrais, interesses, esboços de conteúdo, notícias publicadas, indicadores agregados, respostas do quiz e perfil do simulador), respeitando a RN02 ao não persistir dados pessoais em armazenamento permanente ou servidores.
-* **Motor Geográfico e Visual Nativo:** mapa-múndi SVG projetado matematicamente (projeção equiretangular com arcos quadráticos a partir de Fortaleza, pan/zoom com escala compensada dos pinos) e assets gráficos embutidos via SVG Data URIs.
-* **Motor de Regras e Diagnóstico:** funções puras de domínio (`evaluateEligibility`, `checkEligibility`, `canPublish`, `recommendDestinations`, `getFilteredSemestralVagas`) validadas continuamente pela suíte interna `runDevDiagnosticSuite` acessível no *Painel Dev e Testes*.
-
-### 8.2. Diagrama de Casos de Uso e Governança
+### 8.1. Diagrama de Jornadas e Funcionalidades do Protótipo
 
 ```mermaid
 flowchart LR
-    subgraph Perfis["Perfis de Acesso"]
-        direction TB
-        A1[Visitante / Público Geral]
-        A2[Estudante Unifor]
-        A3[Estudante Estrangeiro]
-        A4[Docente Unifor]
-        A5[Gestor DRI]
-        A6[Analista de Marketing]
+    subgraph Publico["Público externo"]
+        V[Visitante / Parceiro]
+        S[Estudante Unifor]
+        I[Estudante Estrangeiro]
+        D[Docente Unifor]
     end
 
-    subgraph Modulos["Portal da DRI Unificado de Oportunidades e Mobilidade Internacional (SPA Integrada ao Portal Unifor)"]
-        direction TB
-
-        subgraph M1["Mod 01 — Descoberta, Mapa & Guias"]
-            UC1([Usar Quiz 4 Etapas & Comparador])
-            UC2([Consultar Editais, Mapa de Convênios & Catálogo por Continente])
-            UC3([Acessar Guias Saída/Entrada & Arrival Guide EN + Disciplinas])
-            UC4([Consultar Vitrine Docente & Publicações Científicas])
-            UC5([Usar Acessibilidade: Alto Contraste & Fonte])
-        end
-
-        subgraph M2["Mod 02 — Elegibilidade, Inscrição & Minha DRI"]
-            UC6([Simular Elegibilidade — 4 Critérios Obrigatórios])
-            UC7([Inscrever-se no Intercâmbio Semestral — Filtro por Curso])
-            UC8([Registrar Interesse em Edital & Acompanhar Minha DRI])
-        end
-
-        subgraph M3["Mod 03 — Gestão DRI"]
-            UC9([Gerenciar Interesses, Não Vistos, Pino & Status])
-            UC10([Compor & Enviar Esboços de Notícias])
-            UC11([Atualizar 6 Indicadores Agregados])
-        end
-
-        subgraph M4["Mod 04 — Governança & Curadoria Marketing"]
-            UC12([Validar Esboços da DRI — Checklist 7 Critérios])
-            UC13([Publicar & Remover Notícias Diretamente])
-            UC14([Gerenciar Convênios, Guias & URLs de Mapa])
-        end
+    subgraph Navegavel["Protótipo navegável index.html"]
+        H[Início e jornadas]
+        O[Oportunidades e detalhes]
+        Q[Quiz e comparador]
+        E[Simulador de elegibilidade]
+        M[Mapa e catálogo de instituições]
+        G[Guias de saída e Arrival Guide]
+        J[Janela Semestral 2027.1]
+        P[Pesquisa e Docência]
+        SD[Minha DRI]
+        FD[Minha DRI DOCENTE]
     end
 
-    A1 --> UC1 & UC2 & UC3 & UC4 & UC5
-    A2 --> UC1 & UC2 & UC3 & UC5 & UC6 & UC7 & UC8
-    A3 --> UC2 & UC3 & UC5
-    A4 --> UC2 & UC3 & UC4 & UC5
-    A5 --> UC9 & UC10 & UC11
-    A6 --> UC12 & UC13 & UC14
+    V --> H
+    V --> O
+    S --> H
+    S --> O
+    S --> Q
+    S --> E
+    S --> M
+    S --> G
+    S --> J
+    S --> SD
+    I --> H
+    I --> G
+    D --> P
+    D --> O
+    D --> FD
+
+    O --> M
+    O --> E
+    O --> SD
+    P --> FD
 ```
 
-### 8.3. Fluxo Editorial (DRI → Marketing) e Ciclo de Inscrições/Interesses
+### 8.2. Diagrama de Gestão e Governança
 
 ```mermaid
-flowchart TB
-    subgraph Editorial["Fluxo Editorial de Notícias (RN01 / RN10)"]
-        direction LR
-        E1[Gestor DRI compõe Esboço] --> E2[Status: Rascunho]
-        E2 --> E3[Enviar ao Marketing<br/>Status: Aguardando Marketing]
-        E3 --> E4{Marketing valida<br/>7 critérios?}
-        E4 -- Não / Comentário obrigatório --> E5[Status: Ajustes solicitados<br/>Retorna ao Gestor DRI]
-        E5 --> E1
-        E4 -- Sim (7/7 marcados) --> E6[Status: Publicado<br/>Exibido em Acontece na DRI]
-        E7[Marketing publica notícia direta] --> E6
+flowchart LR
+    subgraph DRI["Perfil Gestor DRI"]
+        A[Consultar interesses e inscrições]
+        B[Atualizar situação e orientar usuários]
+        C[Consultar / editar indicadores]
+        D[Compor, salvar e enviar esboços]
+        E[Consultar histórico]
     end
 
-    subgraph Interesses["Fluxo de Inscrição Semestral e Interesses (RN09 / RN11)"]
-        direction LR
-        I1[Estudante seleciona Curso<br/>ou Edital] --> I2[Registra Inscrição Semestral<br/>ou Interesse com Protocolo]
-        I2 --> I3[Aparece em Minha DRI<br/>e no Painel Gestor DRI como Não visto]
-        I3 --> I4[Gestor DRI marca com Pino<br/>e/ou atualiza Status]
-        I4 --> I5[Registro categorizado como Visto<br/>e Linha do Tempo atualizada]
+    subgraph MK["Perfil Marketing"]
+        F[Receber esboço]
+        G[Revisar checklist editorial]
+        H{Aprovar?}
+        I[Publicar notícia no protótipo]
+        J[Solicitar ajustes]
+        K[Manter convênios e guias]
+        L[Revisar publicação docente]
     end
+
+    subgraph Docente["Perfil Docente"]
+        N[Submeter artigo / publicação]
+        O[Acompanhar situação da submissão]
+    end
+
+    D --> F --> G --> H
+    H -->|Sim| I
+    H -->|Não| J --> D
+    N --> L --> O
+    A --> B
+    C --> E
+    K --> E
 ```
+
+### 8.3. Estrutura de Dados e Execução Atual
+
+O protótipo mantém os registros em um objeto de estado da aplicação no navegador. Os dados iniciais de oportunidades, instituições, cursos, notícias, indicadores e publicações são carregados de estruturas definidas no próprio código. As operações feitas durante a navegação — por exemplo, registrar interesse, inscrever-se na janela demonstrativa, editar indicadores ou enviar esboço — atualizam esse estado em memória.
+
+Não foram identificadas chamadas a API ou a backend para persistência, nem gravação de dados do usuário em `localStorage`/`sessionStorage`. Ao iniciar, o código também remove uma chave antiga de demonstração do `localStorage`; o funcionamento corrente não depende dela. Portanto, as operações são transitórias e são perdidas ao recarregar a página.
+
+A autenticação de demonstração seleciona um perfil local e libera as telas correspondentes. Para a solução institucional, será necessário especificar e implementar autenticação, autorização por papel, persistência segura, trilhas de auditoria, integrações e rotinas de publicação.
+
+---
+
+## 9. Compatibilidade entre a Visão e o Navegável
+
+O protótipo atende à função de **materializar e validar a experiência de navegação** das três frentes de valor definidas na Proposta de Valor original, mas não deve ser confundido com o produto institucional completo.
+
+| Frente original da Proposta de Valor | Evidência no navegável | Complemento necessário para a solução institucional |
+|---|---|---|
+| **Descoberta Inteligente e Apoio à Decisão — Mobilidade de Saída** | Quiz de afinidade, comparador, catálogo, mapa de convênios, simulador, detalhes e registro de interesse. | Validar dados e critérios; conectar editais e convênios oficiais; integrar autenticação, persistência e processo institucional de candidatura. |
+| **Acolhimento e Contexto Local — Mobilidade de Entrada** | Jornada internacional, Arrival Guide em inglês, regras de visto e frequência, consulta demonstrativa de cursos, moradia, custos e contato. | Criar candidatura/nomeação Incoming, ampliar e validar conteúdos, manter calendário e oferta acadêmica atualizados e definir tradução dos conteúdos prioritários. |
+| **Visibilidade Acadêmica e Mobilidade Docente — Web Impact** | Página Pesquisa e Docência, vitrine científica, envio de publicação e fila de validação do Marketing. | Integrar repositório institucional e fontes bibliográficas, confirmar indicadores, formalizar autorização de divulgação e conectar os processos de mobilidade docente. |
+| **Governança DRI + Marketing** | Painéis de gestão, esboços de notícias, checklist, aprovação/devolução, convênios, guias e histórico demonstrativo. | Persistir dados, definir permissões institucionais e integrar o processo de aprovação e publicação aos sistemas oficiais. |
+| **Privacidade e conformidade** | Avisos de privacidade, ausência de envio de dados para servidor e indicadores públicos agregados. | Implementar segurança, armazenamento, retenção, auditoria, gestão de consentimento e avaliação formal de conformidade LGPD na implantação. |
+
+**Conclusão de compatibilidade:** o documento de visão descreve o produto pretendido e seus objetivos institucionais; o `index.html` descreve o protótipo navegável que demonstra parte substancial dos fluxos. As duas perspectivas são compatíveis quando os recursos de demonstração e os itens ainda não implementados são identificados explicitamente, como nesta versão. A próxima evolução deve priorizar a validação dos dados pela DRI, a inclusão do fluxo Incoming e de conteúdo de dúvidas/histórias ainda ausentes, e a definição da arquitetura de autenticação e persistência com a equipe de TI.
